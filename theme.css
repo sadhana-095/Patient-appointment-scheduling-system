@@ -1,0 +1,50 @@
+<?php
+session_start();
+
+// Assuming you have the user role stored in the session (doctor or patient)
+$role = $_SESSION['role']; // 'doctor' or 'patient'
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="path/to/your/style.css"> <!-- Link to your CSS file -->
+</head>
+<body class="<?php echo $role === 'doctor' ? 'doctor-theme' : 'patient-theme'; ?>">
+
+    <!-- Header Section -->
+    <header>
+        <h1>Welcome to the <?php echo ucfirst($role); ?> Dashboard</h1>
+    </header>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Content for doctor or patient -->
+        <?php if ($role === 'doctor'): ?>
+            <h2>Doctor's Dashboard</h2>
+            <!-- Add doctor-specific content here -->
+        <?php else: ?>
+            <h2>Patient's Dashboard</h2>
+            <!-- Add patient-specific content here -->
+        <?php endif; ?>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <img src="path/to/profile.jpg" alt="Profile Picture">
+            <ul>
+                <li>Name: John Doe</li>
+                <li>Email: johndoe@example.com</li>
+                <!-- Add more profile details here -->
+            </ul>
+            <a href="edit-profile.php">Edit Profile</a>
+        </div>
+
+        <!-- Logout Button -->
+        <a href="logout.php" class="logout-btn">Logout</a>
+    </div>
+
+</body>
+</html>
